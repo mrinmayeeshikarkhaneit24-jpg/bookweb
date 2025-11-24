@@ -1,0 +1,12 @@
+node_modules/
+books.db
+books.db-journal
+.env
+.DS_Store
+*.log
+
+
+
+
+
+

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reading Log</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-section {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      height: fit-content;
+    }
+
+    .form-section h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .rating-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .rating-group input {
+      width: 80px;
+    }
+
+    .rating-display {
+      font-size: 1.2rem;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+    }
+
+    .btn-danger {
+      background: #dc3545;
+    }
+
+    .books-section {
+      background: white;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .books-section h2 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .book-count {
+      background: #667eea;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 1rem;
+    }
+
+    .books-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .book-card {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px;
+      border-left: 4px solid #667eea;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 15px;
+    }
+
+    .book-title {
+      font-size: 1.4rem;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .book-author {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .book-rating {
+      background: #ffd700;
+      color: #333;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .book-details {
+      color: #666;
+      font-size: 0.9rem;
+      margin: 10px 0;
+    }
+
+    .book-notes {
+      color: #555;
+      margin-top: 10px;
+      font-style: italic;
+      padding: 10px;
+      background: white;
+      border-radius: 6px;
+    }
+
+    .book-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .book-actions .btn {
+      flex: 1;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state svg {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #667eea;
+      font-size: 1.2rem;
+    }
+
+    .error {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .success {
+      background: #d4edda;
+      color: #155724;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .book-card {
+      animation: fadeIn 0.3s ease-in;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 My Reading Log</h1>
+      <p>Keep track of all the books you've read!</p>
+    </header>
+
+    <div class="main-content">
+      <div class="form-section">
+        <h2 id="form-title">Add New Book</h2>
+        <div id="message"></div>
+        <form id="book-form">
+          <input type="hidden" id="book-id" />
+          
+          <div class="form-group">
+            <label for="title">Book Title </label>
+            <input type="text" id="title" required />
+          </div>
+
+          <div class="form-group">
+            <label for="author">Author </label>
+            <input type="text" id="author" required />
+          </div>
+
+          <div class="form-group">
+            <label for="date-read">Date to Start Reading</label>
+            <input type="date" id="date-read" />
+          </div>
+
+          <div class="form-group">
+            <label for="date-read">Date when finished Reading</label>
+            <input type="date" id="date-read" />
+          </div>
+
+          <div class="form-group">
+            <label for="rating">Rating (1-5)</label>
+            <div class="rating-group">
+              <input type="number" id="rating" min="1" max="5" />
+              <span class="rating-display" id="rating-display">⭐</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Thoughts on Book</label>
+            <textarea id="notes" placeholder="Take notes on this book..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" id="submit-btn">Add Book</button>
+          <button type="button" class="btn btn-secondary" id="cancel-btn" style="display: none; margin-top: 10px;">Cancel</button>
+        </form>
+      </div>
+
+      <div class="books-section">
+        <h2>
+          Your Books
+          <span class="book-count" id="book-count">0</span>
+        </h2>
+        <div id="books-container" class="books-grid">
+          <div class="loading">Loading books...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:3001/api';
+
+    let editingBookId = null;
+
+    // DOM Elements
+    const bookForm = document.getElementById('book-form');
+    const booksContainer = document.getElementById('books-container');
+    const bookCount = document.getElementById('book-count');
+    const messageDiv = document.getElementById('message');
+    const formTitle = document.getElementById('form-title');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const ratingInput = document.getElementById('rating');
+    const ratingDisplay = document.getElementById('rating-display');
+
+    // Rating display update
+    ratingInput.addEventListener('input', (e) => {
+      const rating = parseFloat(e.target.value);
+      if (rating >= 1 && rating <= 5) {
+        ratingDisplay.textContent = '⭐'.repeat(rating);
+      } else {
+        ratingDisplay.textContent = '⭐'.repeat(rating);
+      }
+    });
+
+    // Show message
+    function showMessage(text, type = 'success') {
+      messageDiv.innerHTML = `<div class="${type}">${text}</div>`;
+      setTimeout(() => {
+        messageDiv.innerHTML = '';
+      }, 3000);
+    }
+
+    // Load all books
+    async function loadBooks() {
+      try {
+        const response = await fetch(`${API_URL}/books`);
+        const books = await response.json();
+        displayBooks(books);
+        bookCount.textContent = books.length;
+      } catch (error) {
+        console.error('Error loading books:', error);
+        booksContainer.innerHTML = '<div class="error">Error loading books. Please make sure the server is running.</div>';
+      }
+    }
+
+    // Display books
+    function displayBooks(books) {
+      if (books.length === 0) {
+        booksContainer.innerHTML = `
+          <div class="empty-state">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <h3>No books yet</h3>
+            <p>Start adding books you've read!</p>
+          </div>
+        `;
+        return;
+      }
+
+      booksContainer.innerHTML = books.map(book => `
+        <div class="book-card">
+          <div class="book-header">
+            <div>
+              <div class="book-title">${escapeHtml(book.title)}</div>
+              <div class="book-author">by ${escapeHtml(book.author)}</div>
+            </div>
+            ${book.rating ? `<div class="book-rating">${'⭐'.repeat(book.rating)}</div>` : ''}
+          </div>
+          ${book.date_read ? `<div class="book-details">📅 Read on: ${formatDate(book.date_read)}</div>` : ''}
+          ${book.notes ? `<div class="book-notes">${escapeHtml(book.notes)}</div>` : ''}
+          <div class="book-actions">
+            <button class="btn btn-secondary" onclick="editBook(${book.id})">Edit</button>
+            <button class="btn btn-danger" onclick="deleteBook(${book.id})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Format date
+    function formatDate(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Form submit
+    bookForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const bookData = {
+        title: document.getElementById('title').value.trim(),
+        author: document.getElementById('author').value.trim(),
+        date_read: document.getElementById('date-read').value || null,
+        rating: document.getElementById('rating').value ? parseInt(document.getElementById('rating').value) : null,
+        notes: document.getElementById('notes').value.trim() || null
+      };
+
+      try {
+        if (editingBookId) {
+          // Update existing book
+          const response = await fetch(`${API_URL}/books/${editingBookId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookData)
+          });
+
+          if (response.ok) {
+            showMessage('Book updated successfully!');
+            resetForm();
+            loadBooks();
+          } else {
+            const error = await response.json();
+            showMessage(error.error || 'Error updating book', 'error');
+          }
+        } else {
+          // Add new book
+          const response = await fetch(`${API_URL}/books`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookData)
+          });
+
+          if (response.ok) {
+            showMessage('Book added successfully!');
+            resetForm();
+            loadBooks();
+          } else {
+            const error = await response.json();
+            showMessage(error.error || 'Error adding book', 'error');
+          }
+        }
+      } catch (error) {
+        console.error('Error saving book:', error);
+        showMessage('Error saving book. Please try again.', 'error');
+      }
+    });
+
+    // Reset form
+    function resetForm() {
+      bookForm.reset();
+      editingBookId = null;
+      formTitle.textContent = 'Add New Book';
+      submitBtn.textContent = 'Add Book';
+      cancelBtn.style.display = 'none';
+      ratingDisplay.textContent = '⭐';
+    }
+
+    // Cancel edit
+    cancelBtn.addEventListener('click', resetForm);
+
+    // Edit book
+    async function editBook(id) {
+      try {
+        const response = await fetch(`${API_URL}/books/${id}`);
+        const book = await response.json();
+
+        document.getElementById('book-id').value = book.id;
+        document.getElementById('title').value = book.title;
+        document.getElementById('author').value = book.author;
+        document.getElementById('date-read').value = book.date_read || '';
+        document.getElementById('rating').value = book.rating || '';
+        document.getElementById('notes').value = book.notes || '';
+
+        if (book.rating) {
+          ratingDisplay.textContent = '⭐'.repeat(book.rating);
+        }
+
+        editingBookId = id;
+        formTitle.textContent = 'Edit Book';
+        submitBtn.textContent = 'Update Book';
+        cancelBtn.style.display = 'block';
+
+        // Scroll to form
+        document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+      } catch (error) {
+        console.error('Error loading book:', error);
+        showMessage('Error loading book', 'error');
+      }
+    }
+
+    // Delete book
+    async function deleteBook(id) {
+      if (!confirm('Are you sure you want to delete this book?')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/books/${id}`, {
+          method: 'DELETE'
+        });
+
+        if (response.ok) {
+          showMessage('Book deleted successfully!');
+          loadBooks();
+        } else {
+          const error = await response.json();
+          showMessage(error.error || 'Error deleting book', 'error');
+        }
+      } catch (error) {
+        console.error('Error deleting book:', error);
+        showMessage('Error deleting book. Please try again.', 'error');
+      }
+    }
+
+    // Load books on page load
+    loadBooks();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
